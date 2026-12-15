@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Данные из API{% endblock %}
+
+{% block content %}
+    <h1>Данные из внешнего API (Женщины)</h1>
+    
+    <!-- Блок ошибки -->
+    {% if error_message %}
+        <div class="alert alert-danger mt-3">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    <!-- Таблица с данными -->
+    {% if items %}
+        <table class="table table-striped bg-white mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Контент</th>
+                    <th>ID Категории</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.title }}</td>
+                        <td>{{ item.content|truncatechars:50 }}</td>
+                        <td>{{ item.cat|default:"Без категории" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif not error_message %}
+        <p class="mt-3">Данных пока нет.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Мои занятия{% endblock %}
+{% block content %}
+    <h1>Мои занятия</h1>
+    <table class="table table-hover bg-white mt-3">
+        <thead class="table-dark">
+            <tr><th>Дата</th><th>Дисциплина</th><th>Группа</th><th>Проведено</th></tr>
+        <tbody>
+            {% for lesson in lessons %}
+                <tr>
+                    <td>{{ lesson.date }}</td>
+                    <td>{{ lesson.subject.name }}</td>
+                    <td>{{ lesson.group.name }}</td>
+                    <td>{% if lesson.status %}✅{% else %}❌{% endif %}</td>
+                    <td>
+                        <a href="{% url 'teacher_lesson_attendance' lesson.pk %}"
+                           class="btn btn-sm btn-primary">
+                            Отметить посещаемость
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Занятий нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

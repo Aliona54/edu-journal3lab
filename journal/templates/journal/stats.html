@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Статистика посещаемости{% endblock %}
+{% block content %}
+    <h1>Статистика посещаемости по студентам</h1>
+    <form method="get" class="mb-4 p-3 bg-light border rounded">
+        <div class="row">
+            <div class="col-md-4 mb-2">
+                <label class="form-label">Начало периода:</label>
+                {{ form.date_start }}
+            </div>
+            <div class="col-md-4 mb-2">
+                <label class="form-label">Конец периода:</label>
+                {{ form.date_end }}
+            </div>
+            <div class="col-md-4 mb-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">Показать</button>
+                <a href="{% url 'attendance_stats' %}" class="btn btn-secondary">Сбросить</a>
+            </div>
+        </div>
+        {% if form.errors %}
+            <div class="alert alert-danger mt-2 mb-0">{{ form.errors }}</div>
+        {% endif %}
+    </form>
+
+    <table class="table table-striped bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Студент</th>
+                <th>Группа</th>
+                <th>Всего отметок</th>
+                <th>Присутствия</th>
+                <th>Пропуски</th>
+                <th>Посещаемость</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in stats %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.group.name }}</td>
+                    <td>{{ student.total }}</td>
+                    <td>{{ student.attended }}</td>
+                    <td>{{ student.absences }}</td>
+                    <td>
+                        {% if student.total %}
+                            {{ student.attendance_percent|floatformat:1 }}%
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6">Студентов пока нет или по периоду нет данных.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

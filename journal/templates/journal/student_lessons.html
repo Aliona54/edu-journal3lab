@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Мои занятия{% endblock %}
+{% block content %}
+    <h1>Мои занятия</h1>
+    <table class="table table-striped bg-white mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Дата</th>
+                <th>Дисциплина</th>
+                <th>Преподаватель</th>
+                <th>Тип</th>
+                <th>Проведено</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lesson in page_obj %}
+                <tr>
+                    <td>{{ lesson.date }}</td>
+                    <td>{{ lesson.subject.name }}</td>
+                    <td>{{ lesson.teacher.name }}</td>
+                    <td>{{ lesson.lesson_type.name|default:"-" }}</td>
+                    <td>{% if lesson.status %}✅{% else %}❌{% endif %}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Занятий нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Пагинация -->
+    {% if page_obj.has_other_pages %}
+        <nav>
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page=1">«</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span></li>
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперед</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">»</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% endblock %}
